@@ -1,0 +1,19 @@
+# Tells Argo CD: keep the cluster matching this folder in store-deploy.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: productcatalogservice
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/GoliathMarks/store-deploy.git
+    targetRevision: main
+    path: apps/productcatalogservice/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc # the cluster Argo CD runs in
+    namespace: store
+  syncPolicy:
+    automated:
+      prune: true    # removed from git means removed from the cluster
+      selfHeal: true # changes made by hand in the cluster are undone
